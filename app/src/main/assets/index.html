@@ -1,0 +1,24 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cartolina</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1d4e89">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f5;--card:#fff;--ink:#17263a;--blu:#1d4e89;--red:#c73e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#101a27;--card:#1a2839;--ink:#e8eef5;--blu:#3b78bd}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 14px 40px}
+main{max-width:640px;margin:auto}h1{font:700 2rem Georgia,serif;border-bottom:4px dashed var(--red);padding-bottom:8px}
+.btn,button{display:inline-block;background:var(--blu);color:#fff;border:0;border-radius:6px;padding:11px 14px;font:inherit;cursor:pointer;margin:0 6px 8px 0}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}label:focus-within{outline:3px solid var(--red)}
+.ph{background:var(--card);padding:10px;margin:18px 0;border-radius:4px}canvas{width:100%;height:auto;display:block}
+input,select{font:inherit;padding:9px;width:100%;margin-top:8px;background:var(--card);color:var(--ink);border:1px solid var(--blu);border-radius:6px}
+.ph button{margin-top:8px}small{display:block;margin-top:6px}
+</style></head><body><main>
+<h1>Cartolina</h1>
+<p>Scrivi sulle tue foto dove sono state scattate. Le foto restano sul tuo dispositivo.</p>
+<label class="btn">Scegli dai file o ZIP<input type="file" id="f2" multiple></label>
+<label class="btn">Scegli dalla galleria<input type="file" id="f1" accept="image/*" multiple></label>
+<small>Su Android la galleria cancella il GPS: per avere il luogo automatico usa il primo pulsante, meglio con uno ZIP.</small>
+<select id="pos" aria-label="Posizione"><option value="bl">In basso a sinistra</option><option value="br">In basso a destra</option><option value="tl">In alto a sinistra</option><option value="tr">In alto a destra</option></select>
+<small>Grandezza scritta</small><input type="range" id="size" min="2" max="9" step="0.5" value="4.5">
+<p><button id="all">Scarica tutte</button></p>
+<div id="list"></div></main><script src="app.js"></script></body></html>
