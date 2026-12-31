@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
     web.setFitsSystemWindows(true);
     setContentView(web);
     web.getSettings().setJavaScriptEnabled(true);
-    web.getSettings().setUserAgentString(web.getSettings().getUserAgentString() + " Cartolina/1.0");
+    web.getSettings().setUserAgentString(web.getSettings().getUserAgentString() + " Kuboloc/1.0");
     web.setWebChromeClient(new WebChromeClient());
     web.addJavascriptInterface(this, "Android");
     web.setWebViewClient(new WebViewClient() {
@@ -98,11 +98,11 @@ public class MainActivity extends Activity {
     ContentValues v = new ContentValues();
     v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
     v.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-    v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Cartolina");
+    v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Kuboloc");
     try {
       Uri u = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
       try (OutputStream out = getContentResolver().openOutputStream(u)) { out.write(Base64.decode(base64, Base64.DEFAULT)); }
-      toast("Salvata in Pictures/Cartolina");
+      toast("Salvata in Pictures/Kuboloc");
     } catch (Exception e) { toast("Salvataggio non riuscito"); }
   }
 

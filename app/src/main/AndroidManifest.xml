@@ -3,7 +3,7 @@
   <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"/>
   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
-  <application android:label="Cartolina" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault.DayNight" android:largeHeap="true">
+  <application android:label="Kuboloc" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault.DayNight" android:largeHeap="true">
     <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>

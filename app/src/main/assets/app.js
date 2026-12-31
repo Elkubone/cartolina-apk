@@ -30,9 +30,11 @@ async function gps(file){
 let queue=Promise.resolve();
 function place({lat,lon}){
  const r=queue.then(async()=>{
-  const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=it&lat=${lat}&lon=${lon}`)).json();
+  const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en,ja-Latn,ko-Latn,zh-Latn&lat=${lat}&lon=${lon}`)).json();
   const a=j.address||{};
-  return {city:a.city||a.town||a.village||a.municipality||a.county||'',cc:(a.country_code||'').toUpperCase()};
+  // il primo nome scritto in caratteri latini
+  const latin=[a.city,a.town,a.village,a.municipality,a.county,a.province,a.state].find(n=>n&&!/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(n));
+  return {city:latin||'',cc:(a.country_code||'').toUpperCase()};
  });
  queue=r.catch(()=>{}).then(()=>new Promise(ok=>setTimeout(ok,1100)));
  return r;
@@ -47,12 +49,15 @@ async function draw(it){
  x.drawImage(it.img,0,0,W,H);
  const text=it.city.trim();if(!text&&!f)return;
  let s=Math.min(W,H)*$('#size').value/100;
- const measure=()=>{x.font=`600 ${s}px Georgia,serif`;const fw=f?s*f.width/f.height:0;return{fw,w:fw+(f&&text?s*.4:0)+x.measureText(text).width+s*.8}};
+ const measure=()=>{x.font=`600 ${s}px Georgia,serif`;const gap=s*.3,pw=x.measureText('📍').width,tw=text?x.measureText(text).width+gap:0,fw=f?s*f.width/f.height:0;return{gap,pw,tw,fw,w:s*.8+pw+tw+(f?gap+fw:0)}};
  let m=measure();if(m.w>W*.94){s*=W*.94/m.w;m=measure()}
  const h=s*1.7,g=s*.6,pos=$('#pos').value,px=pos[1]==='l'?g:W-m.w-g,py=pos[0]==='t'?g:H-h-g;
  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(px,py,m.w,h);
- if(f)x.drawImage(f,px+s*.4,py+(h-s)/2,m.fw,s);
- x.fillStyle='#fff';x.textBaseline='middle';x.fillText(text,px+s*.4+(f?m.fw+s*.4:0),py+h/2);
+ x.fillStyle='#fff';x.textBaseline='middle';
+ let cx=px+s*.4;
+ x.fillText('📍',cx,py+h/2);cx+=m.pw;
+ if(text){x.fillText(text,cx+m.gap,py+h/2);cx+=m.tw}
+ if(f)x.drawImage(f,cx+m.gap,py+(h-s)/2,m.fw,s);
 }
 async function add(file){
  const img=new Image(),url=URL.createObjectURL(file),el=document.createElement('section');
