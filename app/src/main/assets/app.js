@@ -28,15 +28,23 @@ async function gps(file){
 }
 // OpenStreetMap: al massimo una richiesta al secondo
 let queue=Promise.resolve();
+const wait=()=>new Promise(ok=>setTimeout(ok,1100));
 function place({lat,lon}){
- const r=queue.then(async()=>{
-  const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en,ja-Latn,ko-Latn,zh-Latn&lat=${lat}&lon=${lon}`)).json();
+ const ask=async lang=>{
+  const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${lat}&lon=${lon}`)).json();
   const a=j.address||{};
-  // il primo nome scritto in caratteri latini
-  const latin=[a.city,a.town,a.village,a.municipality,j.name,a.county,a.province,a.state].find(n=>n&&!/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(n));
-  return {city:latin||'',cc:(a.country_code||'').toUpperCase()};
+  return {city:a.city||a.town||a.village||a.municipality||a.county||'',cc:(a.country_code||'').toUpperCase()};
+ };
+ const latin=n=>!/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(n);
+ const r=queue.then(async()=>{
+  const res=await ask('it');
+  if(latin(res.city))return res;
+  // solo per nomi in altri alfabeti: seconda richiesta in inglese
+  await wait();
+  const en=await ask('en,ja-Latn,ko-Latn,zh-Latn');
+  return {city:latin(en.city)?en.city:'',cc:res.cc};
  });
- queue=r.catch(()=>{}).then(()=>new Promise(ok=>setTimeout(ok,1100)));
+ queue=r.catch(()=>{}).then(wait);
  return r;
 }
 function flag(cc){
