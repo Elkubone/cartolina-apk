@@ -33,7 +33,7 @@ function place({lat,lon}){
   const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=en,ja-Latn,ko-Latn,zh-Latn&lat=${lat}&lon=${lon}`)).json();
   const a=j.address||{};
   // il primo nome scritto in caratteri latini
-  const latin=[a.city,a.town,a.village,a.municipality,a.county,a.province,a.state].find(n=>n&&!/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(n));
+  const latin=[a.city,a.town,a.village,a.municipality,j.name,a.county,a.province,a.state].find(n=>n&&!/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(n));
   return {city:latin||'',cc:(a.country_code||'').toUpperCase()};
  });
  queue=r.catch(()=>{}).then(()=>new Promise(ok=>setTimeout(ok,1100)));
